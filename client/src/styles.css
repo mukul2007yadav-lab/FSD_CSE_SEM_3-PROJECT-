@@ -234,3 +234,10 @@ h1 span { color: var(--purple); }
   .status-select { width: 88px; }
   .task-meta { font-size: 9px; }
 }
+
+.subject-item { min-width: 0; }
+.subject-name { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.subject-actions { display: flex; gap: 1px; opacity: 0; transition: opacity .15s; }
+.subject-item:hover .subject-actions, .subject-item:focus-within .subject-actions { opacity: 1; }
+.subject-actions button { width: 20px; height: 22px; padding: 0; border: 0; border-radius: 5px; color: #929bad; background: transparent; font-size: 13px; cursor: pointer; }
+.subject-actions button:hover { color: #d45b5b; background: #fff1f1; }
