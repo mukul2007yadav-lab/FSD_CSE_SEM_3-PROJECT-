@@ -19,6 +19,8 @@ export default function DashboardPage() {
   const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
   const [showTaskForm, setShowTaskForm] = useState(false);
+  const [editingTask, setEditingTask] = useState(null);
+  const [editForm, setEditForm] = useState({ title: "", description: "", subject: "", dueDate: "", priority: "medium", status: "pending" });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -138,6 +140,41 @@ export default function DashboardPage() {
     }
   }
 
+  function openEditTask(task) {
+    setEditingTask(task);
+    setEditForm({
+      title: task.title || "",
+      description: task.description || "",
+      subject: task.subject?._id || "",
+      dueDate: task.dueDate ? new Date(task.dueDate).toISOString().slice(0, 10) : "",
+      priority: task.priority || "medium",
+      status: task.status || "pending"
+    });
+  }
+
+  async function saveTaskEdit(event) {
+    event.preventDefault();
+    if (!editingTask) return;
+    setSaving(true);
+    setError("");
+    try {
+      await apiRequest(`/tasks/${editingTask._id}`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          ...editForm,
+          subject: editForm.subject || null,
+          dueDate: editForm.dueDate || null
+        })
+      });
+      setEditingTask(null);
+      await loadDashboard();
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
   async function updateTask(task, updates) {
     setError("");
     try {
@@ -219,6 +256,21 @@ export default function DashboardPage() {
             </form>
           )}
 
+          {editingTask && (
+            <form className="task-create-form edit-task-form" onSubmit={saveTaskEdit}>
+              <div className="task-form-title"><strong>Edit study task</strong><button type="button" className="icon-button" onClick={() => setEditingTask(null)} aria-label="Close edit form"><X size={17} /></button></div>
+              <input className="task-title-input" placeholder="Task title" value={editForm.title} onChange={(event) => setEditForm({ ...editForm, title: event.target.value })} minLength="2" maxLength="120" required />
+              <textarea className="task-description-input" placeholder="Add a short description (optional)" value={editForm.description} onChange={(event) => setEditForm({ ...editForm, description: event.target.value })} maxLength="1000" />
+              <div className="task-form-row">
+                <select value={editForm.subject} onChange={(event) => setEditForm({ ...editForm, subject: event.target.value })}><option value="">No subject</option>{subjects.map((subject) => <option value={subject._id} key={subject._id}>{subject.name}</option>)}</select>
+                <input type="date" value={editForm.dueDate} onChange={(event) => setEditForm({ ...editForm, dueDate: event.target.value })} />
+                <select value={editForm.priority} onChange={(event) => setEditForm({ ...editForm, priority: event.target.value })}><option value="low">Low priority</option><option value="medium">Medium priority</option><option value="high">High priority</option></select>
+                <select value={editForm.status} onChange={(event) => setEditForm({ ...editForm, status: event.target.value })}><option value="pending">Pending</option><option value="in-progress">In progress</option><option value="completed">Completed</option></select>
+                <button className="button button-primary" disabled={saving}>{saving ? "Saving..." : "Save changes"}</button>
+              </div>
+            </form>
+          )}
+
           {loading ? <div className="empty-state">Loading your workspace...</div> : visibleTasks.length ? (
             <div className="task-list">
               {visibleTasks.map((task) => (
@@ -229,6 +281,7 @@ export default function DashboardPage() {
                   <div className="task-row-content"><strong>{task.title}</strong><div className="task-meta"><span>{task.subject?.name || "Unassigned"}</span><span className="meta-separator">·</span><span><CalendarDays size={12} />{formatDate(task.dueDate)}</span></div></div>
                   <span className={`priority-pill priority-${task.priority}`}>{task.priority}</span>
                   <select className="status-select" value={task.status} onChange={(event) => updateTask(task, { status: event.target.value })} aria-label={`Status for ${task.title}`}><option value="pending">Pending</option><option value="in-progress">In progress</option><option value="completed">Completed</option></select>
+                  <button className="icon-button edit-task" onClick={() => openEditTask(task)} title="Edit task" aria-label={`Edit ${task.title}`}>✎</button>
                   <button className="icon-button delete-task" onClick={() => deleteTask(task._id)} title="Delete task" aria-label={`Delete ${task.title}`}><Trash2 size={16} /></button>
                 </article>
               ))}
