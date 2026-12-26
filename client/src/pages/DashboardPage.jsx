@@ -268,6 +268,9 @@ export default function DashboardPage() {
               <select className="priority-filter" value={priorityFilter} onChange={(event) => setPriorityFilter(event.target.value)} aria-label="Filter by priority">
                 <option value="all">All priorities</option><option value="high">High priority</option><option value="medium">Medium priority</option><option value="low">Low priority</option>
               </select>
+              <select className="priority-filter" value={sortBy} onChange={(event) => setSortBy(event.target.value)} aria-label="Sort tasks">
+                <option value="dueDate">Due date</option><option value="priority">Priority</option><option value="newest">Newest</option>
+              </select>
             </div>
           </div>
 
