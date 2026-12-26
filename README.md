@@ -14,6 +14,7 @@ StudyFlow is a full-stack MERN application that helps students organize subjects
 - Create, view, update, and delete subjects.
 - Optional subject descriptions and color labels.
 - Subject names are unique per account.
+- Rename and delete subjects from the dashboard.
 - Deleting a subject keeps its tasks and removes only the subject association.
 
 ### Study tasks
@@ -22,6 +23,7 @@ StudyFlow is a full-stack MERN application that helps students organize subjects
 - Low, medium, and high priorities.
 - Pending, in-progress, and completed statuses.
 - Search by task title and filter by status.
+- Edit task details directly from the dashboard.
 
 ### Dashboard
 - Total, completed, in-progress, and overdue task counts.
@@ -167,6 +169,7 @@ Content-Type: application/json
 - Never commit the real `.env` file or share your JWT secret.
 - Passwords are stored as bcrypt hashes, not plain text.
 - Protected database operations include the authenticated user's ID in their queries.
+- Helmet adds standard HTTP security headers, and authentication endpoints are rate-limited.
 - This project is an educational application. Before production deployment, add rate limiting, stronger operational logging, automated tests, HTTPS, and a production-grade secret-management process.
 
 ## Development status
