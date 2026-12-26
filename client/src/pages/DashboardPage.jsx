@@ -97,6 +97,10 @@ export default function DashboardPage() {
     });
   }, [tasks, filter, priorityFilter, search, sortBy]);
 
+  const completionRate = summary.total
+    ? Math.round((summary.completed / summary.total) * 100)
+    : 0;
+
   async function createTask(event) {
     event.preventDefault();
     setSaving(true);
@@ -255,6 +259,12 @@ export default function DashboardPage() {
           <article className="stat-card"><span className="stat-icon stat-green"><CheckCircle2 size={18} /></span><span className="stat-label">Completed</span><strong>{summary.completed}</strong><small>Tasks finished</small></article>
           <article className="stat-card"><span className="stat-icon stat-blue"><Clock3 size={18} /></span><span className="stat-label">In progress</span><strong>{summary.inProgress}</strong><small>Currently underway</small></article>
           <article className="stat-card"><span className="stat-icon stat-orange"><AlertCircle size={18} /></span><span className="stat-label">Overdue</span><strong>{summary.overdue}</strong><small>Need your attention</small></article>
+        </section>
+
+        <section className="completion-card">
+          <div className="completion-copy"><strong>Overall progress</strong><span>{completionRate}% completed</span></div>
+          <div className="completion-track"><span style={{ width: `${completionRate}%` }} /></div>
+          <p>{summary.completed} of {summary.total} tasks completed. Keep building your momentum.</p>
         </section>
 
         <section className="tasks-panel">
