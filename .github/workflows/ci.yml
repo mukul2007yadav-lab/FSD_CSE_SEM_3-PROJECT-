@@ -1,0 +1,48 @@
+name: StudyFlow CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend-build:
+    name: Build React frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: client/package.json
+      - name: Install dependencies
+        run: npm install
+      - name: Build production bundle
+        run: npm run build
+
+  backend-syntax:
+    name: Check backend JavaScript syntax
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: server/package.json
+      - name: Install dependencies
+        run: npm install
+      - name: Validate JavaScript syntax
+        run: find src -name '*.js' -print0 | xargs -0 -n1 node --check
