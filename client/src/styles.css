@@ -247,3 +247,10 @@ h1 span { color: var(--purple); }
 .edit-task { opacity: .55; }
 .edit-task:hover { opacity: 1; color: var(--purple); background: #f1efff; }
 .edit-task-form { border-color: #dcd6ff; }
+
+.filter-controls { display: flex; align-items: center; gap: 8px; }
+.priority-filter { height: 30px; padding: 0 8px; border: 1px solid #edf0f5; border-radius: 7px; outline: 0; color: #788397; background: white; font-size: 10px; }
+.priority-filter:focus { border-color: #9b8ff0; }
+@media (max-width: 760px) {
+  .filter-controls { width: 100%; flex-wrap: wrap; justify-content: space-between; }
+}
