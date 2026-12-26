@@ -240,8 +240,13 @@ export default function DashboardPage() {
           <div className="panel-heading"><div><h2>Your tasks</h2><p>Keep moving forward, one task at a time.</p></div><div className="task-count">{visibleTasks.length} tasks</div></div>
           <div className="task-toolbar">
             <div className="task-search"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search tasks..." /></div>
-            <div className="filter-tabs">
-              {["all", "pending", "in-progress", "completed"].map((value) => <button key={value} className={filter === value ? "filter-tab selected" : "filter-tab"} onClick={() => setFilter(value)}>{value === "all" ? "All" : value === "in-progress" ? "In progress" : value[0].toUpperCase() + value.slice(1)}</button>)}
+            <div className="filter-controls">
+              <div className="filter-tabs">
+                {["all", "pending", "in-progress", "completed"].map((value) => <button key={value} className={filter === value ? "filter-tab selected" : "filter-tab"} onClick={() => setFilter(value)}>{value === "all" ? "All" : value === "in-progress" ? "In progress" : value[0].toUpperCase() + value.slice(1)}</button>)}
+              </div>
+              <select className="priority-filter" value={priorityFilter} onChange={(event) => setPriorityFilter(event.target.value)} aria-label="Filter by priority">
+                <option value="all">All priorities</option><option value="high">High priority</option><option value="medium">Medium priority</option><option value="low">Low priority</option>
+              </select>
             </div>
           </div>
 
