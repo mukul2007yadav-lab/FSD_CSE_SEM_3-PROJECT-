@@ -9,6 +9,15 @@ function formatDate(value) {
   return new Date(value).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
 }
 
+function isOverdue(task) {
+  if (!task.dueDate || task.status === "completed") return false;
+  const due = new Date(task.dueDate);
+  const today = new Date();
+  due.setHours(0, 0, 0, 0);
+  today.setHours(0, 0, 0, 0);
+  return due < today;
+}
+
 export default function DashboardPage() {
   const { user, setUser, logout } = useAuth();
   const [tasks, setTasks] = useState([]);
@@ -281,11 +290,11 @@ export default function DashboardPage() {
           {loading ? <div className="empty-state">Loading your workspace...</div> : visibleTasks.length ? (
             <div className="task-list">
               {visibleTasks.map((task) => (
-                <article className={task.status === "completed" ? "task-row task-done" : "task-row"} key={task._id}>
+                <article className={task.status === "completed" ? "task-row task-done" : isOverdue(task) ? "task-row task-overdue" : "task-row"} key={task._id}>
                   <button className="task-status-button" onClick={() => updateTask(task, { status: task.status === "completed" ? "pending" : "completed" })} aria-label={task.status === "completed" ? "Mark task pending" : "Mark task completed"}>
                     {task.status === "completed" ? <CheckCircle2 size={21} /> : <Circle size={21} />}
                   </button>
-                  <div className="task-row-content"><strong>{task.title}</strong><div className="task-meta"><span>{task.subject?.name || "Unassigned"}</span><span className="meta-separator">·</span><span><CalendarDays size={12} />{formatDate(task.dueDate)}</span></div></div>
+                  <div className="task-row-content"><strong>{task.title}</strong><div className="task-meta"><span>{task.subject?.name || "Unassigned"}</span><span className="meta-separator">·</span><span className={isOverdue(task) ? "due-date overdue-label" : "due-date"}><CalendarDays size={12} />{isOverdue(task) ? "Overdue · " : ""}{formatDate(task.dueDate)}</span></div></div>
                   <span className={`priority-pill priority-${task.priority}`}>{task.priority}</span>
                   <select className="status-select" value={task.status} onChange={(event) => updateTask(task, { status: event.target.value })} aria-label={`Status for ${task.title}`}><option value="pending">Pending</option><option value="in-progress">In progress</option><option value="completed">Completed</option></select>
                   <button className="icon-button edit-task" onClick={() => openEditTask(task)} title="Edit task" aria-label={`Edit ${task.title}`}>✎</button>
