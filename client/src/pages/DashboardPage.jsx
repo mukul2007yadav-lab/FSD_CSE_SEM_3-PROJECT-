@@ -114,6 +114,30 @@ export default function DashboardPage() {
     }
   }
 
+  async function renameSubject(subject) {
+    const nextName = window.prompt("Rename subject", subject.name);
+    if (nextName === null || !nextName.trim() || nextName.trim() === subject.name) return;
+    try {
+      await apiRequest(`/subjects/${subject._id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ name: nextName.trim() })
+      });
+      await loadDashboard();
+    } catch (requestError) {
+      setError(requestError.message);
+    }
+  }
+
+  async function removeSubject(subject) {
+    if (!window.confirm(`Delete "${subject.name}"? Its tasks will be kept without a subject.`)) return;
+    try {
+      await apiRequest(`/subjects/${subject._id}`, { method: "DELETE" });
+      await loadDashboard();
+    } catch (requestError) {
+      setError(requestError.message);
+    }
+  }
+
   async function updateTask(task, updates) {
     setError("");
     try {
@@ -145,7 +169,7 @@ export default function DashboardPage() {
         <div className="sidebar-link active"><span className="sidebar-link-icon">▦</span> Overview</div>
         <div className="sidebar-section-label subject-label">YOUR SUBJECTS</div>
         <div className="subject-list">
-          {subjects.map((subject) => <div className="subject-item" key={subject._id}><span className="subject-dot" style={{ background: subject.color }} />{subject.name}</div>)}
+          {subjects.map((subject) => <div className="subject-item" key={subject._id}><span className="subject-dot" style={{ background: subject.color }} /><span className="subject-name">{subject.name}</span><span className="subject-actions"><button type="button" onClick={() => renameSubject(subject)} title={`Rename ${subject.name}`} aria-label={`Rename ${subject.name}`}>✎</button><button type="button" onClick={() => removeSubject(subject)} title={`Delete ${subject.name}`} aria-label={`Delete ${subject.name}`}>×</button></span></div>)}
           {!subjects.length && <p className="sidebar-empty">Your subjects will appear here.</p>}
         </div>
         <form className="add-subject-form" onSubmit={createSubject}>
