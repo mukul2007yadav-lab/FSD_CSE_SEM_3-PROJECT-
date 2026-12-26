@@ -25,6 +25,7 @@ export default function DashboardPage() {
   const [summary, setSummary] = useState({ total: 0, completed: 0, pending: 0, inProgress: 0, overdue: 0 });
   const [taskForm, setTaskForm] = useState(initialTask);
   const [subjectName, setSubjectName] = useState("");
+  const [subjectColor, setSubjectColor] = useState("#64748b");
   const [filter, setFilter] = useState("all");
   const [priorityFilter, setPriorityFilter] = useState("all");
   const [sortBy, setSortBy] = useState("dueDate");
@@ -132,7 +133,7 @@ export default function DashboardPage() {
     try {
       await apiRequest("/subjects", {
         method: "POST",
-        body: JSON.stringify({ name: subjectName.trim() })
+        body: JSON.stringify({ name: subjectName.trim(), color: subjectColor })
       });
       setSubjectName("");
       await loadDashboard();
@@ -238,6 +239,12 @@ export default function DashboardPage() {
         </div>
         <form className="add-subject-form" onSubmit={createSubject}>
           <input aria-label="New subject name" placeholder="+ Add a subject" value={subjectName} onChange={(event) => setSubjectName(event.target.value)} maxLength="50" />
+          <div className="subject-create-row">
+            <select aria-label="Subject color" value={subjectColor} onChange={(event) => setSubjectColor(event.target.value)}>
+              <option value="#64748b">Slate</option><option value="#6857d9">Purple</option><option value="#3b82f6">Blue</option><option value="#16a34a">Green</option><option value="#e59a36">Amber</option><option value="#e45d77">Pink</option>
+            </select>
+            <button type="submit" disabled={saving || !subjectName.trim()} aria-label="Create subject">+</button>
+          </div>
         </form>
         <div className="sidebar-bottom">
           <div className="user-avatar">{(user?.name || "S").slice(0, 1).toUpperCase()}</div>
