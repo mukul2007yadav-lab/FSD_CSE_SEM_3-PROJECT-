@@ -241,3 +241,9 @@ h1 span { color: var(--purple); }
 .subject-item:hover .subject-actions, .subject-item:focus-within .subject-actions { opacity: 1; }
 .subject-actions button { width: 20px; height: 22px; padding: 0; border: 0; border-radius: 5px; color: #929bad; background: transparent; font-size: 13px; cursor: pointer; }
 .subject-actions button:hover { color: #d45b5b; background: #fff1f1; }
+
+.task-description-input { width: 100%; min-height: 64px; margin-top: 9px; padding: 10px 12px; resize: vertical; border: 1px solid #e4e9f1; border-radius: 8px; outline: none; color: #465166; font-size: 11px; }
+.task-description-input:focus { border-color: #9b8ff0; box-shadow: 0 0 0 3px #6857d914; }
+.edit-task { opacity: .55; }
+.edit-task:hover { opacity: 1; color: var(--purple); background: #f1efff; }
+.edit-task-form { border-color: #dcd6ff; }
