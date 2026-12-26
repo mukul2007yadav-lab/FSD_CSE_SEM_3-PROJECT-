@@ -335,7 +335,7 @@ export default function DashboardPage() {
               ))}
             </div>
           ) : (
-            <div className="empty-state"><div className="empty-icon"><CheckCircle2 size={24} /></div><strong>{search || filter !== "all" ? "No matching tasks" : "A fresh start."}</strong><p>{search || filter !== "all" ? "Try changing your search or filter." : "Add your first task and make a plan for today."}</p>{!search && filter === "all" && <button className="button button-primary" onClick={() => setShowTaskForm(true)}><Plus size={16} /> Create your first task</button>}</div>
+            <div className="empty-state"><div className="empty-icon"><CheckCircle2 size={24} /></div><strong>{search || filter !== "all" || priorityFilter !== "all" ? "No matching tasks" : "A fresh start."}</strong><p>{search || filter !== "all" ? "Try changing your search or filter." : "Add your first task and make a plan for today."}</p>{!search && filter === "all" && priorityFilter === "all" && tasks.length === 0 && <button className="button button-primary" onClick={() => setShowTaskForm(true)}><Plus size={16} /> Create your first task</button>}</div>
           )}
         </section>
         <footer className="dashboard-footer">StudyFlow · Make progress at your own pace.</footer>
