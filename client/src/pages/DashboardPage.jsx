@@ -17,6 +17,7 @@ export default function DashboardPage() {
   const [taskForm, setTaskForm] = useState(initialTask);
   const [subjectName, setSubjectName] = useState("");
   const [filter, setFilter] = useState("all");
+  const [priorityFilter, setPriorityFilter] = useState("all");
   const [search, setSearch] = useState("");
   const [showTaskForm, setShowTaskForm] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
@@ -70,8 +71,9 @@ export default function DashboardPage() {
 
   const visibleTasks = useMemo(() => tasks.filter((task) => {
     const matchesFilter = filter === "all" || task.status === filter;
+    const matchesPriority = priorityFilter === "all" || task.priority === priorityFilter;
     const matchesSearch = task.title.toLowerCase().includes(search.toLowerCase());
-    return matchesFilter && matchesSearch;
+    return matchesFilter && matchesPriority && matchesSearch;
   }), [tasks, filter, search]);
 
   async function createTask(event) {
