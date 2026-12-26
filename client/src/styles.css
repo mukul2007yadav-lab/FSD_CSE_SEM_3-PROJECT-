@@ -254,3 +254,6 @@ h1 span { color: var(--purple); }
 @media (max-width: 760px) {
   .filter-controls { width: 100%; flex-wrap: wrap; justify-content: space-between; }
 }
+
+.task-overdue .task-row-content > strong { color: #b94e4e; }
+.overdue-label { color: #c45c5c !important; font-weight: 700; }
