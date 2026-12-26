@@ -1,65 +1,178 @@
 # StudyFlow — Student Productivity & Study Planner
 
-StudyFlow is a MERN stack application that helps students organize subjects, plan study tasks, manage deadlines, and track their academic progress.
+StudyFlow is a full-stack MERN application that helps students organize subjects, manage study tasks, and track their academic workload from one dashboard.
 
-## Technology Stack
+## Features
 
-- **Frontend:** React, JavaScript, CSS
-- **Backend:** Node.js and Express.js
-- **Database:** MongoDB with Mongoose
-- **Authentication:** JSON Web Tokens (JWT) and bcrypt
-- **API style:** REST
+### Accounts
+- Student registration and login.
+- Password hashing with bcrypt.
+- JWT-based authentication and protected API routes.
+- Each student's subjects and tasks are isolated by account.
 
-This project is built with the MERN stack only. It does not use Firebase, Python, Django, Flask, Next.js, or alternative backend frameworks.
+### Subjects
+- Create, view, update, and delete subjects.
+- Optional subject descriptions and color labels.
+- Subject names are unique per account.
+- Deleting a subject keeps its tasks and removes only the subject association.
 
-## Planned Features
+### Study tasks
+- Create, view, update, and delete tasks.
+- Optional subject and due date.
+- Low, medium, and high priorities.
+- Pending, in-progress, and completed statuses.
+- Search by task title and filter by status.
 
-- User registration and login
-- JWT-protected routes and user-specific data
-- Subject creation, editing, listing, and deletion
-- Study task creation, editing, filtering, and deletion
-- Task priorities, due dates, and completion status
-- Dashboard summaries for pending, completed, and overdue tasks
-- Responsive React interface with reusable components
-- Input validation and consistent API error handling
+### Dashboard
+- Total, completed, in-progress, and overdue task counts.
+- Task list with due dates, priorities, and status controls.
+- Responsive layout for desktop and mobile screens.
 
-## Repository Structure
+## Technology stack
 
-```
-StudyFlow/
-├── client/                 # React frontend
-│   ├── public/
+| Layer | Technology |
+| --- | --- |
+| Frontend | React 18, JavaScript, CSS |
+| Build tool | Vite |
+| Routing | React Router |
+| Icons | Lucide React |
+| Backend | Node.js, Express |
+| Database | MongoDB, Mongoose |
+| Authentication | JSON Web Tokens, bcryptjs |
+| Validation | express-validator |
+
+## Project structure
+
+```text
+FSD_CSE_SEM_3-PROJECT-/
+├── client/
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
 │   └── src/
 │       ├── components/
-│       ├── pages/
 │       ├── context/
-│       ├── services/
-│       └── styles/
-├── server/                 # Express backend
-│   ├── config/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   └── server.js
-├── .gitignore
+│       ├── pages/
+│       ├── App.jsx
+│       ├── main.jsx
+│       └── styles.css
+├── server/
+│   ├── package.json
+│   ├── .env.example
+│   └── src/
+│       ├── config/
+│       ├── controllers/
+│       ├── middleware/
+│       ├── models/
+│       ├── routes/
+│       └── server.js
 └── README.md
 ```
 
 ## Prerequisites
 
-- Node.js LTS and npm
-- MongoDB local instance or MongoDB Atlas connection string
-- Git
+- Node.js 18 or later and npm.
+- MongoDB Community Server running locally, or a MongoDB Atlas connection string.
 
-## Running Locally
+## Run locally
 
-Installation and environment configuration instructions will be added alongside the implementation so that the commands match the actual project structure.
+### 1. Clone the repository
 
-## Development Status
+```bash
+git clone https://github.com/mukul2007yadav-lab/FSD_CSE_SEM_3-PROJECT-.git
+cd FSD_CSE_SEM_3-PROJECT-
+```
 
-The project is being developed incrementally. This README will be updated as features are implemented and verified.
+### 2. Configure the backend
+
+```bash
+cd server
+npm install
+cp .env.example .env
+```
+
+Edit `server/.env` and set a strong, private `JWT_SECRET`. Set `MONGODB_URI` to your local MongoDB URL or Atlas connection string.
+
+Start the API:
+
+```bash
+npm run dev
+```
+
+The API runs at `http://localhost:5000`. Check `http://localhost:5000/api/health` for the health response.
+
+### 3. Start the frontend
+
+Open a second terminal from the repository root:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Open the Vite URL shown in the terminal (normally `http://localhost:5173`). The Vite development server proxies `/api` requests to the backend.
+
+## API overview
+
+All request and response bodies use JSON.
+
+| Method | Endpoint | Access | Purpose |
+| --- | --- | --- | --- |
+| GET | `/api/health` | Public | API health check |
+| POST | `/api/auth/register` | Public | Create an account |
+| POST | `/api/auth/login` | Public | Sign in |
+| GET | `/api/auth/me` | Authenticated | Get current account |
+| GET | `/api/subjects` | Authenticated | List subjects |
+| POST | `/api/subjects` | Authenticated | Create a subject |
+| PATCH | `/api/subjects/:id` | Authenticated | Update a subject |
+| DELETE | `/api/subjects/:id` | Authenticated | Delete a subject |
+| GET | `/api/tasks` | Authenticated | List tasks; supports status, priority, and subject filters |
+| POST | `/api/tasks` | Authenticated | Create a task |
+| PATCH | `/api/tasks/:id` | Authenticated | Update a task |
+| DELETE | `/api/tasks/:id` | Authenticated | Delete a task |
+| GET | `/api/tasks/summary` | Authenticated | Get dashboard counts |
+
+For protected endpoints, send the token returned by registration or login:
+
+```http
+Authorization: Bearer YOUR_JWT_TOKEN
+Content-Type: application/json
+```
+
+### Example registration body
+
+```json
+{
+  "name": "Aarav Sharma",
+  "email": "aarav@example.com",
+  "password": "a-strong-password"
+}
+```
+
+### Example task body
+
+```json
+{
+  "title": "Revise binary search trees",
+  "description": "Review insertion, deletion, and traversal",
+  "subject": "YOUR_SUBJECT_OBJECT_ID",
+  "dueDate": "2027-01-15",
+  "priority": "high"
+}
+```
+
+## Security notes
+
+- Never commit the real `.env` file or share your JWT secret.
+- Passwords are stored as bcrypt hashes, not plain text.
+- Protected database operations include the authenticated user's ID in their queries.
+- This project is an educational application. Before production deployment, add rate limiting, stronger operational logging, automated tests, HTTPS, and a production-grade secret-management process.
+
+## Development status
+
+The initial frontend and backend features are implemented. Local installation, MongoDB configuration, and end-to-end testing should be completed before presenting the application as production-ready.
 
 ## License
 
-For educational use.
+This project is provided for educational and academic use.
