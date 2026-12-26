@@ -12,7 +12,7 @@ StudyFlow is a full-stack MERN application that helps students organize subjects
 
 ### Subjects
 - Create, view, update, and delete subjects.
-- Optional subject descriptions and color labels.
+- Optional subject descriptions and selectable color labels.
 - Subject names are unique per account.
 - Rename and delete subjects from the dashboard.
 - Deleting a subject keeps its tasks and removes only the subject association.
@@ -22,7 +22,7 @@ StudyFlow is a full-stack MERN application that helps students organize subjects
 - Optional subject and due date.
 - Low, medium, and high priorities.
 - Pending, in-progress, and completed statuses.
-- Search by task title and filter by status.
+- Search by task title, filter by status and priority, and sort by due date, priority, or creation time.
 - Edit task details directly from the dashboard.
 
 ### Dashboard
@@ -172,9 +172,13 @@ Content-Type: application/json
 - Helmet adds standard HTTP security headers, and authentication endpoints are rate-limited.
 - This project is an educational application. Before production deployment, add rate limiting, stronger operational logging, automated tests, HTTPS, and a production-grade secret-management process.
 
+## Continuous integration
+
+GitHub Actions runs a production build of the React frontend and checks the syntax of backend JavaScript files on pushes and pull requests targeting `main`. These checks do not replace full API integration tests against a running MongoDB instance.
+
 ## Development status
 
-The initial frontend and backend features are implemented. Local installation, MongoDB configuration, and end-to-end testing should be completed before presenting the application as production-ready.
+The main frontend and backend workflows are implemented. Run the application locally, configure MongoDB, and exercise registration, login, subject management, and task management before presenting the application as production-ready.
 
 ## License
 
