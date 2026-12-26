@@ -2,6 +2,7 @@ const express = require("express");
 const { body, validationResult } = require("express-validator");
 const { register, login, getMe } = require("../controllers/authController");
 const { protect } = require("../middleware/authMiddleware");
+const authRateLimit = require("../middleware/authRateLimit");
 
 const router = express.Router();
 
@@ -25,6 +26,7 @@ const emailRule = body("email")
 
 router.post(
   "/register",
+  authRateLimit,
   [
     body("name").trim().isLength({ min: 2, max: 60 })
       .withMessage("Name must be between 2 and 60 characters."),
@@ -38,6 +40,7 @@ router.post(
 
 router.post(
   "/login",
+  authRateLimit,
   [
     emailRule,
     body("password").notEmpty().withMessage("Password is required.")
