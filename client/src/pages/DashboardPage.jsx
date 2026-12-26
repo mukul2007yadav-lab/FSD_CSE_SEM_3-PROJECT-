@@ -27,6 +27,7 @@ export default function DashboardPage() {
   const [subjectName, setSubjectName] = useState("");
   const [filter, setFilter] = useState("all");
   const [priorityFilter, setPriorityFilter] = useState("all");
+  const [sortBy, setSortBy] = useState("dueDate");
   const [search, setSearch] = useState("");
   const [showTaskForm, setShowTaskForm] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
@@ -78,12 +79,23 @@ export default function DashboardPage() {
     return () => { active = false; };
   }, [setUser]);
 
-  const visibleTasks = useMemo(() => tasks.filter((task) => {
-    const matchesFilter = filter === "all" || task.status === filter;
-    const matchesPriority = priorityFilter === "all" || task.priority === priorityFilter;
-    const matchesSearch = task.title.toLowerCase().includes(search.toLowerCase());
-    return matchesFilter && matchesPriority && matchesSearch;
-  }), [tasks, filter, search]);
+  const visibleTasks = useMemo(() => {
+    const filtered = tasks.filter((task) => {
+      const matchesFilter = filter === "all" || task.status === filter;
+      const matchesPriority = priorityFilter === "all" || task.priority === priorityFilter;
+      const matchesSearch = task.title.toLowerCase().includes(search.toLowerCase());
+      return matchesFilter && matchesPriority && matchesSearch;
+    });
+
+    const priorityRank = { high: 0, medium: 1, low: 2 };
+    return filtered.sort((a, b) => {
+      if (sortBy === "priority") return priorityRank[a.priority] - priorityRank[b.priority];
+      if (sortBy === "newest") return new Date(b.createdAt) - new Date(a.createdAt);
+      if (!a.dueDate) return 1;
+      if (!b.dueDate) return -1;
+      return new Date(a.dueDate) - new Date(b.dueDate);
+    });
+  }, [tasks, filter, priorityFilter, search, sortBy]);
 
   async function createTask(event) {
     event.preventDefault();
