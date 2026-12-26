@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 const AuthContext = createContext(null);
 const TOKEN_KEY = "studyflow_token";
@@ -15,6 +15,10 @@ export async function apiRequest(path, options = {}) {
   });
 
   const data = await response.json().catch(() => ({}));
+  if (response.status === 401 && token) {
+    localStorage.removeItem(TOKEN_KEY);
+    window.dispatchEvent(new Event("studyflow:unauthorized"));
+  }
   if (!response.ok) {
     throw new Error(data.message || "Something went wrong. Please try again.");
   }
@@ -24,6 +28,15 @@ export async function apiRequest(path, options = {}) {
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(() => localStorage.getItem(TOKEN_KEY));
   const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    function handleUnauthorized() {
+      setToken(null);
+      setUser(null);
+    }
+    window.addEventListener("studyflow:unauthorized", handleUnauthorized);
+    return () => window.removeEventListener("studyflow:unauthorized", handleUnauthorized);
+  }, []);
 
   function saveSession(session) {
     localStorage.setItem(TOKEN_KEY, session.token);
